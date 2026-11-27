@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/estado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:padding="12dp" />
+
+        <Button
+            android:id="@+id/boton_activar"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/estadisticas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="12dp"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/boton_actualizar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Descargar lista ampliada (+100.000 dominios)" />
+
+        <Button
+            android:id="@+id/boton_apps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Apps de anuncios de Xiaomi" />
+
+        <Button
+            android:id="@+id/boton_consejos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Desactivar anuncios en ajustes de MIUI / HyperOS" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="16dp"
+            android:textSize="13sp"
+            android:text="Cómo funciona: la app crea una VPN local (no sale nada de tu teléfono hacia ningún servidor nuestro). Todas las peticiones DNS pasan por ella y las de servidores de anuncios y rastreo de Xiaomi, Google Ads, Facebook Ads, AppLovin, Unity Ads, etc. se bloquean. Así las apps del sistema (MSA, Analytics, GetApps, Seguridad, Limpiador, Temas…) y las demás apps no pueden descargar anuncios.\n\nImportante: en Ajustes → Conexión y compartir → DNS privado, elige «Desactivado», si no Android puede saltarse el bloqueo." />
+    </LinearLayout>
+</ScrollView>

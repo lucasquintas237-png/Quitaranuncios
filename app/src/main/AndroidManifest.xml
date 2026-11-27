@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Paquetes de Xiaomi que la app revisa para saber si están instalados (Android 11+) -->
+    <queries>
+        <package android:name="com.miui.msa.global" />
+        <package android:name="com.miui.systemAdSolution" />
+        <package android:name="com.miui.analytics" />
+        <package android:name="com.miui.daemon" />
+        <package android:name="com.xiaomi.mipicks" />
+        <package android:name="com.miui.hybrid" />
+        <package android:name="com.miui.hybrid.accessory" />
+        <package android:name="com.miui.yellowpage" />
+        <package android:name="com.facebook.services" />
+        <package android:name="com.facebook.system" />
+        <package android:name="com.facebook.appmanager" />
+        <package android:name="com.miui.android.fashiongallery" />
+        <package android:name="com.mi.android.globalminusscreen" />
+        <package android:name="com.mi.globalbrowser" />
+        <package android:name="com.miui.videoplayer" />
+        <package android:name="com.miui.player" />
+        <package android:name="com.xiaomi.glgm" />
+        <package android:name="com.miui.bugreport" />
+        <package android:name="com.miui.miservice" />
+        <package android:name="com.miui.cleaner" />
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".XiaomiAppsActivity"
+            android:exported="false"
+            android:label="@string/apps_xiaomi" />
+
+        <service
+            android:name=".AdBlockVpnService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Bloqueador local de anuncios por DNS (VPN local)" />
+        </service>
+
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.quitaranuncios'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.quitaranuncios'
+        minSdk 21
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        // Clave fija incluida en el repo para que cada APK compilado se pueda
+        // instalar encima del anterior (actualizar sin desinstalar).
+        fija {
+            storeFile file('quitaranuncios.keystore')
+            storePassword 'quitaranuncios'
+            keyAlias 'quitaranuncios'
+            keyPassword 'quitaranuncios'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.fija
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.fija
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
